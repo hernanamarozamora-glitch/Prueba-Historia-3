@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia 3° Secundaria - Interactiva</title>
+  <style>
+    :root{--primary:#003366;--bg:#f9f9f9;--card:#e6f0ff;--accent:#2a8bd6}
+    *{box-sizing:border-box}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;color:#222}
+    header{background:var(--primary);color:#fff;text-align:center;padding:18px}
+    main{max-width:900px;margin:20px auto;padding:16px}
+    h1,h2{margin:0 0 8px}
+    h2{color:var(--primary)}
+    .actividad{background:var(--card);padding:16px;border-radius:10px;margin:14px 0}
+    .actividad fieldset{border:0;padding:0;margin:0}
+    .pregunta{margin-bottom:14px}
+    label.option{display:block;padding:8px;border-radius:6px;cursor:pointer}
+    input[type=radio]{margin-right:8px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    button{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+    button[disabled]{opacity:.6;cursor:not-allowed}
+    .resultado{margin-top:12px;padding:10px;border-radius:8px;background:#fff;border:1px solid #ddd}
+    .correcto{background:#e6ffee;border-left:4px solid #2fa84f}
+    .incorrecto{background:#ffe6e6;border-left:4px solid #d9534f}
+    footer{background:var(--primary);color:#fff;text-align:center;padding:10px;margin-top:24px}
+    @media (max-width:520px){.controls{flex-direction:column}button{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Historia 3° Secundaria</h1>
+    <p>Explora, aprende y comparte tus ideas</p>
+  </header>
+
+  <nav style="background:#fff;padding:8px;border-bottom:1px solid #ddd">
+    <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;">
+      <label for="navSelect" class="small">Ir a:</label>
+      <select id="navSelect">
+        <option value="">Selecciona una sección...</option>
+        <option value="titulo">Inicio</option>
+        <option value="roma">Bienvenidos a Roma</option>
+        <option value="actividad">Actividad: ¿Qué aprendí?</option>
+        <option value="info-extra">Sugerencias para el docente</option>
+      </select>
+    </div>
+  </nav>
+
+  <main>
+  <section aria-labelledby="titulo" id="actividad">
+      <h2 id="titulo">Los albores de la humanidad</h2>
+      <p>Lee el texto y responde las preguntas al final.</p>
+
+      <div class="actividad" aria-labelledby="actividad-titulo">
+        <h3 id="actividad-titulo">Actividad: ¿Qué aprendí?</h3>
+
+        <form id="quizForm">
+          <fieldset class="pregunta" aria-labelledby="q1-label">
+            <legend id="q1-label">1. ¿Dónde surgieron las primeras civilizaciones?</legend>
+            <label class="option"><input type="radio" name="q1" value="america" /> América</label>
+            <label class="option"><input type="radio" name="q1" value="africa_asia" /> África y Asia</label>
+            <label class="option"><input type="radio" name="q1" value="europa" /> Europa</label>
+          </fieldset>
+
+          <fieldset class="pregunta" aria-labelledby="q2-label">
+            <legend id="q2-label">2. ¿Cuál fue el invento clave para la organización social?</legend>
+            <label class="option"><input type="radio" name="q2" value="escritura" /> La escritura</label>
+            <label class="option"><input type="radio" name="q2" value="rueda" /> La rueda</label>
+            <label class="option"><input type="radio" name="q2" value="brujula" /> La brújula</label>
+          </fieldset>
+
+          <fieldset class="pregunta" aria-labelledby="q3-label">
+            <legend id="q3-label">3. ¿Qué institución era representativa en la República Romana?</legend>
+            <label class="option"><input type="radio" name="q3" value="senado" /> El Senado</label>
+            <label class="option"><input type="radio" name="q3" value="parlamento" /> El Parlamento</label>
+            <label class="option"><input type="radio" name="q3" value="asamblea" /> La Asamblea</label>
+          </fieldset>
+
+          <fieldset class="pregunta" aria-labelledby="q4-label">
+            <legend id="q4-label">4. ¿Cuál era una gran obra de ingeniería romana?</legend>
+            <label class="option"><input type="radio" name="q4" value="acueducto" /> Acueducto</label>
+            <label class="option"><input type="radio" name="q4" value="molino" /> Molino</label>
+            <label class="option"><input type="radio" name="q4" value="canal" /> Canal</label>
+          </fieldset>
+
+          <fieldset class="pregunta" aria-labelledby="q5-label">
+            <legend id="q5-label">5. ¿En qué año comenzó aproximadamente el Imperio Romano?</legend>
+            <label class="option"><input type="radio" name="q5" value="27bc" /> 27 a.C.</label>
+            <label class="option"><input type="radio" name="q5" value="476ad" /> 476 d.C.</label>
+            <label class="option"><input type="radio" name="q5" value="509bc" /> 509 a.C.</label>
+          </fieldset>
+
+          <div class="controls">
+            <button type="submit" id="submitBtn">Enviar respuestas</button>
+            <button type="button" id="resetBtn">Volver a intentar</button>
+            <button type="button" id="viewAttemptsBtn">Ver intentos</button>
+            <button type="button" id="exportBtn">Exportar intentos (CSV)</button>
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <label class="small">Filtrar exportación desde:</label>
+            <input type="date" id="filterFrom" aria-label="Fecha desde" />
+            <label class="small">hasta:</label>
+            <input type="date" id="filterTo" aria-label="Fecha hasta" />
+            <button type="button" id="exportFilteredBtn">Exportar filtrado (CSV)</button>
+          </div>
+
+          <div id="feedback" class="resultado" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="roma" aria-labelledby="roma-title">
+      <h2 id="roma-title">Bienvenidos a Roma — Roma Antigua</h2>
+      <p>La antigua Roma fue una de las civilizaciones más influyentes de la historia. A continuación tienes un resumen con puntos clave y una pequeña línea de tiempo interactiva.</p>
+      <ul>
+        <li><strong>Origen:</strong> Fundada, según la leyenda, en 753 a.C. por Rómulo y Remo.</li>
+        <li><strong>República y luego Imperio:</strong> Tras la monarquía vino la República (509 a.C.) y más tarde el Imperio (a partir de 27 a.C.).</li>
+        <li><strong>Organización política:</strong> En la República gobernaban magistrados y el Senado; en el Imperio, el emperador concentraba el poder.</li>
+        <li><strong>Legado:</strong> Derecho romano, ingeniería (acueductos, vías), arquitectura (templos, anfiteatros) y lenguas romances.</li>
+      </ul>
+
+      <h3>Línea de tiempo (selecciona un punto)</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="btn" data-year="753BC">753 a.C.</button>
+        <button class="btn" data-year="509BC">509 a.C.</button>
+        <button class="btn" data-year="27BC">27 a.C.</button>
+        <button class="btn" data-year="312AD">312 d.C.</button>
+        <button class="btn" data-year="476AD">476 d.C.</button>
+      </div>
+      <div id="timelineInfo" class="resultado">Selecciona un año para ver información.</div>
+
+      <p>Puedes usar este texto como punto de partida. Si quieres, puedo ampliar con mapas, imágenes o más recursos.</p>
+      <p><a href="#titulo">Volver al inicio</a></p>
+    </section>
+
+    <section aria-labelledby="info-extra" id="info-extra">
+      <h2 id="info-extra">Sugerencias para el docente</h2>
+      <p>Puede pedir a los estudiantes que justifiquen por qué eligieron cada respuesta y debatir en clase las razones históricas.</p>
+      <p><strong>Pista</strong>: Las primeras civilizaciones aparecen en zonas con ríos y tierras fértiles (Mesopotamia, Valle del Nilo, valle del Indo, China).</p>
+    </section>
+  </main>
+
+  <footer>&copy; 2025 Prof. Hernán - Secundaria #18 “Juan Mendoza Gutiérrez”</footer>
+
+  <script>
+    (function(){
+      const form = document.getElementById('quizForm');
+      const feedback = document.getElementById('feedback');
+      const submitBtn = document.getElementById('submitBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+  const ANSWERS = { q1: 'africa_asia', q2: 'escritura', q3: 'senado', q4: 'acueducto', q5: '27bc' };
+
+      function getSelectedValue(name){
+        const el = form.elements[name];
+        if(!el) return null;
+        for(const input of el){ if(input.checked) return input.value }
+        return null;
+      }
+
+      function showFeedback(result){
+        // result: {score, total, details: [{q, ok, correctValue}]}
+        const {score, total, details} = result;
+        feedback.innerHTML = '';
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>Puntaje:</strong> ${score} / ${total}`;
+        feedback.appendChild(p);
+
+        details.forEach(d => {
+          const div = document.createElement('div');
+          div.className = d.ok ? 'correcto' : 'incorrecto';
+          div.style.marginTop = '8px';
+          const qText = document.createElement('div');
+          qText.innerHTML = `<strong>Pregunta ${d.q}:</strong> ${d.ok ? 'Correcto' : 'Incorrecto'}`;
+          const explain = document.createElement('div');
+          explain.style.marginTop = '6px';
+          explain.innerHTML = `<em>Respuesta correcta:</em> ${d.correctLabel}`;
+          div.appendChild(qText);
+          if(!d.ok) div.appendChild(explain);
+          feedback.appendChild(div);
+        });
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        submitBtn.disabled = true;
+        const q1 = getSelectedValue('q1');
+        const q2 = getSelectedValue('q2');
+        const q3 = getSelectedValue('q3');
+        const q4 = getSelectedValue('q4');
+        const q5 = getSelectedValue('q5');
+
+        // validation: ensure all answered
+        if(!q1 || !q2 || !q3 || !q4 || !q5){
+          feedback.textContent = 'Por favor responde todas las preguntas antes de enviar.';
+          feedback.className = 'resultado incorrecto';
+          submitBtn.disabled = false;
+          return;
+        }
+
+        const details = [];
+        const total = Object.keys(ANSWERS).length;
+        let score = 0;
+
+        const mapping = {
+          america: 'América',
+          africa_asia: 'África y Asia',
+          europa: 'Europa',
+          escritura: 'La escritura',
+          rueda: 'La rueda',
+          brujula: 'La brújula',
+          senado: 'El Senado',
+          parlamento: 'El Parlamento',
+          asamblea: 'La Asamblea',
+          acueducto: 'Acueducto',
+          molino: 'Molino',
+          canal: 'Canal',
+          '27bc': '27 a.C.',
+          '476ad': '476 d.C.',
+          '509bc': '509 a.C.'
+        };
+
+        [['q1', q1], ['q2', q2], ['q3', q3], ['q4', q4], ['q5', q5]].forEach(([q, val], idx) => {
+          const ok = val === ANSWERS[q];
+          if(ok) score += 1;
+          details.push({ q: idx+1, ok, selected: val, correctValue: ANSWERS[q], correctLabel: mapping[ANSWERS[q]] });
+        });
+
+        // save to localStorage a small record and append to attempts array
+        try{
+          const record = { date: new Date().toISOString(), score, total, details };
+          localStorage.setItem('historia_quiz_last', JSON.stringify(record));
+          const arr = JSON.parse(localStorage.getItem('historia_quiz_attempts') || '[]');
+          arr.push(record);
+          localStorage.setItem('historia_quiz_attempts', JSON.stringify(arr));
+        }catch(ex){ /* ignore if unavailable */ }
+
+        showFeedback({score, total, details});
+      });
+
+      resetBtn.addEventListener('click', function(){
+        form.reset();
+        feedback.textContent = '';
+        submitBtn.disabled = false;
+      });
+
+      // Funciones de lectura/filtrado/exportación de intentos
+      const viewBtn = document.getElementById('viewAttemptsBtn');
+      const exportBtn = document.getElementById('exportBtn');
+      const exportFilteredBtn = document.getElementById('exportFilteredBtn');
+      const filterFrom = document.getElementById('filterFrom');
+      const filterTo = document.getElementById('filterTo');
+
+      function readAttempts(){
+        try{ return JSON.parse(localStorage.getItem('historia_quiz_attempts') || '[]'); }
+        catch(e){ return []; }
+      }
+
+      function applyDateFilter(arr){
+        if(!arr || arr.length === 0) return [];
+        const from = filterFrom && filterFrom.value ? new Date(filterFrom.value) : null;
+        const to = filterTo && filterTo.value ? new Date(filterTo.value) : null;
+        if(!from && !to) return arr;
+        return arr.filter(r => {
+          const d = new Date(r.date);
+          if(from && d < from) return false;
+          if(to){ const toEnd = new Date(to); toEnd.setHours(23,59,59,999); if(d > toEnd) return false; }
+          return true;
+        });
+      }
+
+      function doExport(arr, filename){
+        if(!arr || arr.length === 0){ feedback.textContent = 'No hay intentos para exportar.'; return; }
+        let csv = 'fecha,score,total,answers\n';
+        arr.forEach(r => {
+          const answers = r.details ? r.details.map(d => d.selected).join('|') : '';
+          csv += `"${r.date}",${r.score},${r.total},"${answers}"\n`;
+        });
+        try{
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = filename || 'historia_intentos.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          feedback.textContent = 'Exportado OK (descarga iniciada).';
+        }catch(e){ feedback.textContent = 'No se pudo exportar.' }
+      }
+
+      if(viewBtn){
+        viewBtn.addEventListener('click', function(){
+          const arr = readAttempts();
+          const filtered = applyDateFilter(arr);
+          if(!filtered || filtered.length === 0){ feedback.textContent = 'No hay intentos guardados (o no hay intentos en el rango seleccionado).'; return; }
+          feedback.innerHTML = '';
+          const ul = document.createElement('ul');
+          filtered.slice().reverse().forEach(r => {
+            const li = document.createElement('li');
+            li.textContent = `${new Date(r.date).toLocaleString()} — ${r.score} / ${r.total} — respuestas: ${r.details ? r.details.map(d=>d.selected).join(',') : ''}`;
+            ul.appendChild(li);
+          });
+          feedback.appendChild(ul);
+        });
+      }
+
+      if(exportBtn){
+        exportBtn.addEventListener('click', function(){ doExport(readAttempts(), 'historia_intentos.csv'); });
+      }
+
+      if(exportFilteredBtn){
+        exportFilteredBtn.addEventListener('click', function(){ const arr = readAttempts(); const filtered = applyDateFilter(arr); doExport(filtered, 'historia_intentos_filtrados.csv'); });
+      }
+
+      // Timeline buttons (Roma)
+      const timelineInfo = document.getElementById('timelineInfo');
+      const timelineButtons = document.querySelectorAll('#roma .btn[data-year]');
+      const timelineMap = {
+        '753BC': '753 a.C. — Fundación legendaria de Roma por Rómulo y Remo (mito).',
+        '509BC': '509 a.C. — Fin de la monarquía y comienzo de la República Romana.',
+        '27BC':  '27 a.C. — Inicio del Imperio Romano con Augusto como primer emperador.',
+        '312AD': '312 d.C. — Constantinización y el Edicto de Milán (libertad religiosa).',
+        '476AD': '476 d.C. — Caída tradicional del Imperio Romano de Occidente.'
+      };
+      timelineButtons.forEach(btn => btn.addEventListener('click', ()=>{
+        const k = btn.getAttribute('data-year');
+        timelineInfo.textContent = timelineMap[k] || 'Información no disponible.';
+      }));
+
+      // On load show last score if any
+      try{
+        const last = localStorage.getItem('historia_quiz_last');
+        if(last){
+          const rec = JSON.parse(last);
+          const p = document.createElement('p');
+          p.style.fontStyle = 'italic';
+          p.textContent = `Último intento: ${rec.score} / ${rec.total} — ${new Date(rec.date).toLocaleString()}`;
+          feedback.appendChild(p);
+        }
+      }catch(e){}
+
+      // Navegación desde el select del menú
+      const navSelect = document.getElementById('navSelect');
+      if(navSelect){
+        navSelect.addEventListener('change', function(){
+          const id = this.value;
+          if(!id) return;
+          const el = document.getElementById(id);
+          if(el) el.scrollIntoView({behavior:'smooth'});
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
